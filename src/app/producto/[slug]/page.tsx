@@ -1,0 +1,7 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { PRODUCTS,productBySlug,productImage } from "@/data/products";
+import Img from "@/components/ui/Img";
+import ProductSelection from "@/components/home/ProductSelection";
+export function generateStaticParams(){return PRODUCTS.map(p=>({slug:p.slug}))}
+export default async function ProductPage({params}:{params:Promise<{slug:string}>}){const {slug}=await params;const p=productBySlug(slug);if(!p)notFound();return <main className="container-wide py-12"><Link href={`/categoria/${p.category}`} className="text-mute">← Volver al catálogo</Link><div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-2"><div className="aspect-square w-full min-w-0 self-start relative overflow-hidden product-image rounded-[32px] lg:sticky lg:top-24"><Img src={productImage(p)} alt={p.name} priority className="absolute inset-0 w-full h-full object-contain p-9"/></div><div className="min-w-0"><p className="text-mute">{p.series}</p><h1 className="mt-2 text-5xl font-semibold tracking-tight">{p.name}</h1><p className="mt-4 text-lg text-mute">{p.tagline}</p><ProductSelection product={p}/><h2 className="mt-10 text-xl font-semibold">Acerca de este equipo</h2><p className="mt-3 text-mute">{p.description}</p><dl className="mt-7 divide-y divide-line">{p.specs.map(([k,v])=><div key={k} className="flex gap-6 justify-between py-3"><dt className="text-mute">{k}</dt><dd className="text-right">{v}</dd></div>)}</dl></div></div></main>}
