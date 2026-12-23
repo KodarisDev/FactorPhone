@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- optimized local WebP assets with responsive layout */
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function Hero(){
   return <section aria-label="Descubre FactorPhone">
@@ -9,7 +9,7 @@ export default function Hero(){
         <h1>Tu próxima conexión<br className="hidden sm:block"/> empieza en FactorPhone.</h1>
         <p>Equipos, accesorios y soluciones para tu celular. Descubre la tecnología que va contigo.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/catalogo" className="pill pill-dark">Ver catálogo <ArrowUpRight className="text-brand" size={17}/></Link>
+          <Link href="/catalogo" className="pill pill-red">Ver catálogo</Link>
           <Link href="/reparaciones" className="pill pill-light">Solicitar reparación <ArrowRight size={17}/></Link>
         </div>
       </div>
